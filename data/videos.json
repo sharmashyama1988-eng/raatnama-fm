@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "youtube-rss",
-  "syncedAt": "2026-12-20T15:02:51+00:00",
+  "syncedAt": "2026-12-20T15:04:44+00:00",
   "syncIntervalSeconds": 300,
   "channel": {
     "id": "UCpBFX70mq-c8Nb0YUYtJ7lQ",
@@ -34,6 +34,78 @@
   },
   "warnings": [],
   "videos": [
+    {
+      "id": "aUNbTFWDDEQ",
+      "title": "12:47 AM Ki Aakhiri Metro... Ek Aisa Station Jo Map Mein Hai Hi Nahi | Aakhiri Station Ep 1 |",
+      "displayTitle": "12:47 AM Ki Aakhiri Metro... Ek Aisa Station Jo Map Mein Hai Hi Nahi",
+      "published": "2026-12-20T15:00:22+00:00",
+      "updated": "2026-12-20T15:00:22+00:00",
+      "url": "https://www.youtube.com/watch?v=aUNbTFWDDEQ",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/aUNbTFWDDEQ",
+      "isShort": false,
+      "thumbnail": "https://i.ytimg.com/vi/aUNbTFWDDEQ/maxresdefault.jpg",
+      "thumbnailFallback": "https://i2.ytimg.com/vi/aUNbTFWDDEQ/hqdefault.jpg",
+      "description": "Kya ho agar aap har roz raat ki aakhiri metro pakadte hon... aur ek raat train ek aise station par ruk jaye jo map mein kahin hai hi nahi?\n\nWelcome to Raat Nama — jahan raat shuru hoti hai, wahan kahaniyan jaagti hain. Headphones lagao, aankhein band karo, aur suno Delhi Metro ki is khaufnaak kahani ka Episode 1: Aakhiri Station.\n\nAgar ye kahani sunte waqt aapko bhi ghabrahat hui, toh Video ko LIKE karo, Raat Nama ko SUBSCRIBE karo, aur comment mein likho #Episode2!\n\n⏱️ Chapters:\n0:00 Intro — 12:47 AM Station\n0:41 Scene 1 — The Last Metro\n1:13 The Unknown Platform\n1:56 The Closed Exit Shutter\n2:31 The Photo in Rohan's Phone\n3:05 The Ghost Train\n3:52 Outro — What Happened to Rohan?\n\n🎧 Best experienced with headphones at night.\n\n#RaatNama #AakhiriStation #HorrorStoryHindi #DelhiMetroHorror #PocketFMStyle #ScaryStoriesHindi #Episode2 #IndianHorror",
+      "summary": "Kya ho agar aap har roz raat ki aakhiri metro pakadte hon... aur ek raat train ek aise station par ruk jaye jo map mein kahin hai hi nahi?",
+      "series": "Aakhiri Station",
+      "episode": 1,
+      "episodeLabel": "Ep 1",
+      "isFinale": false,
+      "genres": [
+        "Horror"
+      ],
+      "hashtags": [
+        "Episode2",
+        "RaatNama",
+        "AakhiriStation",
+        "HorrorStoryHindi",
+        "DelhiMetroHorror",
+        "PocketFMStyle",
+        "ScaryStoriesHindi",
+        "IndianHorror"
+      ],
+      "chapters": [
+        {
+          "time": "0:00",
+          "seconds": 0,
+          "title": "Intro — 12:47 AM Station"
+        },
+        {
+          "time": "0:41",
+          "seconds": 41,
+          "title": "Scene 1 — The Last Metro"
+        },
+        {
+          "time": "1:13",
+          "seconds": 73,
+          "title": "The Unknown Platform"
+        },
+        {
+          "time": "1:56",
+          "seconds": 116,
+          "title": "The Closed Exit Shutter"
+        },
+        {
+          "time": "2:31",
+          "seconds": 151,
+          "title": "The Photo in Rohan's Phone"
+        },
+        {
+          "time": "3:05",
+          "seconds": 185,
+          "title": "The Ghost Train"
+        },
+        {
+          "time": "3:52",
+          "seconds": 232,
+          "title": "Outro — What Happened to Rohan?"
+        }
+      ],
+      "durationSeconds": null,
+      "duration": null,
+      "views": 0,
+      "likes": 0
+    },
     {
       "id": "FYl_yswtdnY",
       "title": "12:47 AM Ki Train Ka Asli Sach... Rohan Ghar Kyun Nahi Pahuncha? | Aakhiri Station Ep 2 (Finale) |",
@@ -101,78 +173,6 @@
           "time": "3:56",
           "seconds": 236,
           "title": "Outro — Thank You for Listening"
-        }
-      ],
-      "durationSeconds": null,
-      "duration": null,
-      "views": 0,
-      "likes": 0
-    },
-    {
-      "id": "aUNbTFWDDEQ",
-      "title": "12:47 AM Ki Aakhiri Metro... Ek Aisa Station Jo Map Mein Hai Hi Nahi | Aakhiri Station Ep 1 |",
-      "displayTitle": "12:47 AM Ki Aakhiri Metro... Ek Aisa Station Jo Map Mein Hai Hi Nahi",
-      "published": "2026-12-20T13:48:17+00:00",
-      "updated": "2026-12-20T14:50:47+00:00",
-      "url": "https://www.youtube.com/watch?v=aUNbTFWDDEQ",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/aUNbTFWDDEQ",
-      "isShort": false,
-      "thumbnail": "https://i.ytimg.com/vi/aUNbTFWDDEQ/maxresdefault.jpg",
-      "thumbnailFallback": "https://i2.ytimg.com/vi/aUNbTFWDDEQ/hqdefault.jpg",
-      "description": "Kya ho agar aap har roz raat ki aakhiri metro pakadte hon... aur ek raat train ek aise station par ruk jaye jo map mein kahin hai hi nahi?\n\nWelcome to Raat Nama — jahan raat shuru hoti hai, wahan kahaniyan jaagti hain. Headphones lagao, aankhein band karo, aur suno Delhi Metro ki is khaufnaak kahani ka Episode 1: Aakhiri Station.\n\nAgar ye kahani sunte waqt aapko bhi ghabrahat hui, toh Video ko LIKE karo, Raat Nama ko SUBSCRIBE karo, aur comment mein likho #Episode2!\n\n⏱️ Chapters:\n0:00 Intro — 12:47 AM Station\n0:41 Scene 1 — The Last Metro\n1:13 The Unknown Platform\n1:56 The Closed Exit Shutter\n2:31 The Photo in Rohan's Phone\n3:05 The Ghost Train\n3:52 Outro — What Happened to Rohan?\n\n🎧 Best experienced with headphones at night.\n\n#RaatNama #AakhiriStation #HorrorStoryHindi #DelhiMetroHorror #PocketFMStyle #ScaryStoriesHindi #Episode2 #IndianHorror",
-      "summary": "Kya ho agar aap har roz raat ki aakhiri metro pakadte hon... aur ek raat train ek aise station par ruk jaye jo map mein kahin hai hi nahi?",
-      "series": "Aakhiri Station",
-      "episode": 1,
-      "episodeLabel": "Ep 1",
-      "isFinale": false,
-      "genres": [
-        "Horror"
-      ],
-      "hashtags": [
-        "Episode2",
-        "RaatNama",
-        "AakhiriStation",
-        "HorrorStoryHindi",
-        "DelhiMetroHorror",
-        "PocketFMStyle",
-        "ScaryStoriesHindi",
-        "IndianHorror"
-      ],
-      "chapters": [
-        {
-          "time": "0:00",
-          "seconds": 0,
-          "title": "Intro — 12:47 AM Station"
-        },
-        {
-          "time": "0:41",
-          "seconds": 41,
-          "title": "Scene 1 — The Last Metro"
-        },
-        {
-          "time": "1:13",
-          "seconds": 73,
-          "title": "The Unknown Platform"
-        },
-        {
-          "time": "1:56",
-          "seconds": 116,
-          "title": "The Closed Exit Shutter"
-        },
-        {
-          "time": "2:31",
-          "seconds": 151,
-          "title": "The Photo in Rohan's Phone"
-        },
-        {
-          "time": "3:05",
-          "seconds": 185,
-          "title": "The Ghost Train"
-        },
-        {
-          "time": "3:52",
-          "seconds": 232,
-          "title": "Outro — What Happened to Rohan?"
         }
       ],
       "durationSeconds": null,
