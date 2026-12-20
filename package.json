@@ -1,0 +1,9 @@
+{
+  "name": "raatnama-fm-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Auto-syncing official listening room for RaatNama FM (@RaatNamaFM) YouTube audio stories.",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

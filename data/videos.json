@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "source": "youtube-rss",
+  "syncedAt": "2026-12-20T15:02:51+00:00",
+  "syncIntervalSeconds": 300,
+  "channel": {
+    "id": "UCpBFX70mq-c8Nb0YUYtJ7lQ",
+    "handle": "@RaatNamaFM",
+    "name": "RaatNama",
+    "nameHindi": "रात नामा",
+    "tagline": "Jahan Raat Shuru Hoti Hai, Wahan Kahaniyan Jaagti Hain.",
+    "description": "Late-night Hindi audio storytelling — horror, suspense, crime thriller, emotional love stories, aur sci-fi mysteries. Headphones lagao aur duniya bhool jao.",
+    "url": "https://www.youtube.com/@RaatNamaFM",
+    "channelUrl": "https://www.youtube.com/channel/UCpBFX70mq-c8Nb0YUYtJ7lQ",
+    "subscribeUrl": "https://www.youtube.com/@RaatNamaFM?sub_confirmation=1",
+    "rssUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCpBFX70mq-c8Nb0YUYtJ7lQ",
+    "avatar": "/assets/avatar.jpg",
+    "avatarRemote": "https://yt3.googleusercontent.com/9rv1spoYpcFxACmmS93lzkZ8h1rxncv-9pWy-oyc0f50wfcKwYOHPFMAhgyUW7wzgWDoYa2b=s900-c-k-c0x00ffffff-no-rj",
+    "subscriberCount": null,
+    "totalViews": null,
+    "videoCount": 2
+  },
+  "stats": {
+    "totalEpisodes": 2,
+    "seriesCount": 1,
+    "genres": {
+      "Horror": 2,
+      "Suspense": 1,
+      "Love & Drama": 1
+    },
+    "series": {
+      "Aakhiri Station": 2
+    }
+  },
+  "warnings": [],
+  "videos": [
+    {
+      "id": "FYl_yswtdnY",
+      "title": "12:47 AM Ki Train Ka Asli Sach... Rohan Ghar Kyun Nahi Pahuncha? | Aakhiri Station Ep 2 (Finale) |",
+      "displayTitle": "12:47 AM Ki Train Ka Asli Sach... Rohan Ghar Kyun Nahi Pahuncha?",
+      "published": "2026-12-20T14:17:02+00:00",
+      "updated": "2026-12-20T14:50:28+00:00",
+      "url": "https://www.youtube.com/watch?v=FYl_yswtdnY",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/FYl_yswtdnY",
+      "isShort": false,
+      "thumbnail": "https://i.ytimg.com/vi/FYl_yswtdnY/maxresdefault.jpg",
+      "thumbnailFallback": "https://i3.ytimg.com/vi/FYl_yswtdnY/hqdefault.jpg",
+      "description": "Pichhle episode mein Rohan 12:47 AM wali us ajeeb train ke saamne khada tha… jiske har sheeshe par haath chipke hue the. Aur uske kaan mein ek aawaz aayi thi: \"Ab andar aa jao… sab tumhara hi intezaar kar rahe hain.\"\n\nIs FINAL episode mein jaaniye Aakhiri Station ka wo sach jo aapki rooh kaamp dega — aur ek aisi ending jo der raat tak dimaag se nahi jayegi.\n\nWelcome back to Raat Nama — jahan raat shuru hoti hai, wahan kahaniyan jaagti hain.\n\n⏱️ Chapters:\n0:00 Intro — Recap & Hook\n0:43 Inside the Freezing Train\n1:29 The Old Man Behind the Newspaper\n1:55 The Truth About 12:47 AM\n3:08 Morning Station — The Final Twist\n3:47 Maa's Last Message\n3:56 Outro — Thank You for Listening\n\nAgar is finale ne aapka dil chhoo liya ya aapko daraya, toh Video ko LIKE karo, Raat Nama ko SUBSCRIBE karo, aur comment mein batao agli kahani kis genre ki chahiye — Horror, Suspense, Love Story ya Sci-Fi?\n\n🎧 Best experienced with headphones at night.\n\n#RaatNama #AakhiriStation #HorrorStoryHindi #DelhiMetroHorror #EmotionalHorror #Finale #PocketFMStyle #ScaryStoriesHindi",
+      "summary": "Pichhle episode mein Rohan 12:47 AM wali us ajeeb train ke saamne khada tha… jiske har sheeshe par haath chipke hue the. Aur uske kaan mein ek aawaz aayi thi: \"Ab andar aa jao… sab tumhara hi intezaar kar rahe hain.\"",
+      "series": "Aakhiri Station",
+      "episode": 2,
+      "episodeLabel": "Ep 2 · Finale",
+      "isFinale": true,
+      "genres": [
+        "Horror",
+        "Suspense",
+        "Love & Drama"
+      ],
+      "hashtags": [
+        "RaatNama",
+        "AakhiriStation",
+        "HorrorStoryHindi",
+        "DelhiMetroHorror",
+        "EmotionalHorror",
+        "Finale",
+        "PocketFMStyle",
+        "ScaryStoriesHindi"
+      ],
+      "chapters": [
+        {
+          "time": "0:00",
+          "seconds": 0,
+          "title": "Intro — Recap & Hook"
+        },
+        {
+          "time": "0:43",
+          "seconds": 43,
+          "title": "Inside the Freezing Train"
+        },
+        {
+          "time": "1:29",
+          "seconds": 89,
+          "title": "The Old Man Behind the Newspaper"
+        },
+        {
+          "time": "1:55",
+          "seconds": 115,
+          "title": "The Truth About 12:47 AM"
+        },
+        {
+          "time": "3:08",
+          "seconds": 188,
+          "title": "Morning Station — The Final Twist"
+        },
+        {
+          "time": "3:47",
+          "seconds": 227,
+          "title": "Maa's Last Message"
+        },
+        {
+          "time": "3:56",
+          "seconds": 236,
+          "title": "Outro — Thank You for Listening"
+        }
+      ],
+      "durationSeconds": null,
+      "duration": null,
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "id": "aUNbTFWDDEQ",
+      "title": "12:47 AM Ki Aakhiri Metro... Ek Aisa Station Jo Map Mein Hai Hi Nahi | Aakhiri Station Ep 1 |",
+      "displayTitle": "12:47 AM Ki Aakhiri Metro... Ek Aisa Station Jo Map Mein Hai Hi Nahi",
+      "published": "2026-12-20T13:48:17+00:00",
+      "updated": "2026-12-20T14:50:47+00:00",
+      "url": "https://www.youtube.com/watch?v=aUNbTFWDDEQ",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/aUNbTFWDDEQ",
+      "isShort": false,
+      "thumbnail": "https://i.ytimg.com/vi/aUNbTFWDDEQ/maxresdefault.jpg",
+      "thumbnailFallback": "https://i2.ytimg.com/vi/aUNbTFWDDEQ/hqdefault.jpg",
+      "description": "Kya ho agar aap har roz raat ki aakhiri metro pakadte hon... aur ek raat train ek aise station par ruk jaye jo map mein kahin hai hi nahi?\n\nWelcome to Raat Nama — jahan raat shuru hoti hai, wahan kahaniyan jaagti hain. Headphones lagao, aankhein band karo, aur suno Delhi Metro ki is khaufnaak kahani ka Episode 1: Aakhiri Station.\n\nAgar ye kahani sunte waqt aapko bhi ghabrahat hui, toh Video ko LIKE karo, Raat Nama ko SUBSCRIBE karo, aur comment mein likho #Episode2!\n\n⏱️ Chapters:\n0:00 Intro — 12:47 AM Station\n0:41 Scene 1 — The Last Metro\n1:13 The Unknown Platform\n1:56 The Closed Exit Shutter\n2:31 The Photo in Rohan's Phone\n3:05 The Ghost Train\n3:52 Outro — What Happened to Rohan?\n\n🎧 Best experienced with headphones at night.\n\n#RaatNama #AakhiriStation #HorrorStoryHindi #DelhiMetroHorror #PocketFMStyle #ScaryStoriesHindi #Episode2 #IndianHorror",
+      "summary": "Kya ho agar aap har roz raat ki aakhiri metro pakadte hon... aur ek raat train ek aise station par ruk jaye jo map mein kahin hai hi nahi?",
+      "series": "Aakhiri Station",
+      "episode": 1,
+      "episodeLabel": "Ep 1",
+      "isFinale": false,
+      "genres": [
+        "Horror"
+      ],
+      "hashtags": [
+        "Episode2",
+        "RaatNama",
+        "AakhiriStation",
+        "HorrorStoryHindi",
+        "DelhiMetroHorror",
+        "PocketFMStyle",
+        "ScaryStoriesHindi",
+        "IndianHorror"
+      ],
+      "chapters": [
+        {
+          "time": "0:00",
+          "seconds": 0,
+          "title": "Intro — 12:47 AM Station"
+        },
+        {
+          "time": "0:41",
+          "seconds": 41,
+          "title": "Scene 1 — The Last Metro"
+        },
+        {
+          "time": "1:13",
+          "seconds": 73,
+          "title": "The Unknown Platform"
+        },
+        {
+          "time": "1:56",
+          "seconds": 116,
+          "title": "The Closed Exit Shutter"
+        },
+        {
+          "time": "2:31",
+          "seconds": 151,
+          "title": "The Photo in Rohan's Phone"
+        },
+        {
+          "time": "3:05",
+          "seconds": 185,
+          "title": "The Ghost Train"
+        },
+        {
+          "time": "3:52",
+          "seconds": 232,
+          "title": "Outro — What Happened to Rohan?"
+        }
+      ],
+      "durationSeconds": null,
+      "duration": null,
+      "views": 0,
+      "likes": 0
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RaatNama FM — Late-Night Hindi Audio Stories</title>
+  <meta name="description" content="Jahan raat shuru hoti hai, wahan kahaniyan jaagti hain. Listen to horror, suspense, love stories, and mysteries synced automatically from @RaatNamaFM on YouTube.">
+  <meta name="theme-color" content="#0c101b">
+  <link rel="canonical" href="https://raatnamafm.vercel.app/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/avatar.jpg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="alternate" type="application/atom+xml" title="RaatNama FM YouTube RSS Feed" href="https://www.youtube.com/feeds/videos.xml?channel_id=UCpBFX70mq-c8Nb0YUYtJ7lQ">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RaatNama FM">
+  <meta property="og:title" content="RaatNama FM — Late-Night Hindi Audio Stories">
+  <meta property="og:description" content="Headphones lagao aur duniya bhool jao. Every new @RaatNamaFM story syncs here automatically from YouTube.">
+  <meta property="og:url" content="https://raatnamafm.vercel.app/">
+  <meta property="og:image" content="https://yt3.googleusercontent.com/9rv1spoYpcFxACmmS93lzkZ8h1rxncv-9pWy-oyc0f50wfcKwYOHPFMAhgyUW7wzgWDoYa2b=s900-c-k-c0x00ffffff-no-rj">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RaatNama FM — Late-Night Hindi Audio Stories">
+  <meta name="twitter:description" content="Jahan raat shuru hoti hai, wahan kahaniyan jaagti hain.">
+
+  <!-- Fonts: display=swap for zero blocking / minimal CLS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PodcastSeries",
+    "name": "RaatNama FM",
+    "alternateName": "रात नामा",
+    "description": "Late-night Hindi audio storytelling — horror, suspense, crime thriller, emotional love stories, and sci-fi mysteries.",
+    "url": "https://raatnamafm.vercel.app/",
+    "sameAs": [
+      "https://www.youtube.com/@RaatNamaFM",
+      "https://www.youtube.com/channel/UCpBFX70mq-c8Nb0YUYtJ7lQ"
+    ],
+    "webFeed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCpBFX70mq-c8Nb0YUYtJ7lQ"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#episodes">Skip to episodes</a>
+
+  <!-- Subtle nocturnal backdrop glow & starfield texture (zero JS overhead) -->
+  <div class="sky-backdrop" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="RaatNama FM Home">
+        <img src="/assets/avatar.jpg" alt="RaatNama FM logo" class="brand-avatar" width="40" height="40" loading="eager" onerror="this.onerror=null;this.src='https://yt3.googleusercontent.com/9rv1spoYpcFxACmmS93lzkZ8h1rxncv-9pWy-oyc0f50wfcKwYOHPFMAhgyUW7wzgWDoYa2b=s900-c-k-c0x00ffffff-no-rj';">
+        <span class="brand-text">
+          <span class="brand-name">RaatNama</span>
+          <span class="brand-hi" lang="hi">रात नामा</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#stage">Listen</a>
+        <a href="#episodes">Episodes</a>
+        <a href="#series">Series</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="sync-pill" id="openSyncDrawer" aria-haspopup="dialog" aria-controls="syncDrawer" title="View live YouTube auto-sync status">
+          <span class="signal-dot" id="headerSyncDot" aria-hidden="true"></span>
+          <span id="headerSyncLabel">Live sync</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="lightsToggle" aria-pressed="false" title="Dim interface for night listening">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+          </svg>
+          <span class="btn-label-desktop">Lights off</span>
+        </button>
+
+        <a class="cta-subscribe" href="https://www.youtube.com/@RaatNamaFM?sub_confirmation=1" target="_blank" rel="noopener noreferrer">
+          Subscribe
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Asymmetric Featured Broadcast Stage -->
+    <section class="stage-section" id="stage" aria-label="Now playing">
+      <div class="container">
+        <div class="stage-grid">
+          <!-- Left: 16:9 Cinema Video Player -->
+          <div class="player-column">
+            <div class="player-frame" id="playerFrame">
+              <div class="player-ambient" aria-hidden="true"></div>
+              <div class="player-aspect" id="playerAspect">
+                <!-- Click-to-play poster replaced smoothly by YouTube IFrame API -->
+                <button type="button" class="player-poster" id="playerPoster" aria-label="Play featured episode">
+                  <img id="posterImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" loading="eager" decoding="async">
+                  <span class="poster-scrim" aria-hidden="true"></span>
+                  <span class="poster-badge" id="posterBadge" hidden></span>
+                  <span class="play-ring" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                      <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/>
+                    </svg>
+                  </span>
+                </button>
+                <div id="ytPlayerMount" class="yt-mount" hidden></div>
+                <div id="playerFallback" class="player-fallback" hidden>
+                  <p>This video could not be embedded here.</p>
+                  <a id="fallbackWatchLink" class="btn-secondary" href="https://www.youtube.com/@RaatNamaFM" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quiet under-player transport bar -->
+            <div class="transport-bar">
+              <div class="transport-meta">
+                <span class="eq-bars" id="eqBars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </span>
+                <span class="transport-status" id="playbackStatus">Ready to play</span>
+              </div>
+              <div class="transport-controls">
+                <button type="button" class="quiet-btn" id="prevEpBtn" disabled title="Previous episode">Previous</button>
+                <button type="button" class="quiet-btn" id="nextEpBtn" disabled title="Next episode">Next</button>
+                <label class="sleep-control" for="sleepSelect">
+                  <span>Sleep timer</span>
+                  <select id="sleepSelect" aria-label="Sleep timer">
+                    <option value="0">Off</option>
+                    <option value="10">10 min</option>
+                    <option value="20">20 min</option>
+                    <option value="30">30 min</option>
+                    <option value="60">60 min</option>
+                  </select>
+                </label>
+                <span class="sleep-countdown mono" id="sleepCountdown" hidden></span>
+                <button type="button" class="toggle-chip" id="autoPlayToggle" aria-pressed="true" title="Automatically play the next episode when this one finishes">
+                  Auto-next
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Story Metadata & Clickable Chapters -->
+          <aside class="story-deck" aria-live="polite">
+            <div class="deck-status-row">
+              <span class="series-tag" id="activeSeriesTag" hidden></span>
+              <span class="episode-tag" id="activeEpTag" hidden></span>
+              <span class="meta-date" id="activeDate"></span>
+            </div>
+
+            <h1 class="story-title" id="activeTitle">Loading RaatNama stories</h1>
+            <p class="story-summary" id="activeSummary">Connecting directly to @RaatNamaFM for the latest late-night Hindi audio episodes.</p>
+
+            <div class="deck-actions">
+              <button type="button" class="btn-primary" id="primaryPlayBtn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/>
+                </svg>
+                <span id="primaryPlayLabel">Play story</span>
+              </button>
+              <button type="button" class="btn-secondary" id="shareEpBtn">Share</button>
+              <a class="btn-ghost" id="watchYoutubeLink" href="https://www.youtube.com/@RaatNamaFM" target="_blank" rel="noopener noreferrer">YouTube</a>
+            </div>
+
+            <div class="chapter-panel" id="chapterPanel" hidden>
+              <div class="chapter-head">
+                <span class="chapter-heading">Chapters</span>
+                <span class="chapter-count mono" id="chapterCount"></span>
+              </div>
+              <ol class="chapter-list" id="chapterList"></ol>
+            </div>
+
+            <div class="deck-tags" id="activeGenres"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Auto-Sync Strip -->
+    <section class="sync-strip" aria-label="Channel sync status">
+      <div class="container sync-strip-inner">
+        <div class="sync-summary">
+          <span class="signal-dot" id="stripSyncDot" aria-hidden="true"></span>
+          <span id="syncStatusText">Checking @RaatNamaFM feed...</span>
+          <span class="sync-meta" id="syncStatsText"></span>
+        </div>
+        <div class="sync-actions">
+          <span class="sync-clock mono" id="istClock" title="India Standard Time">--:-- IST</span>
+          <button type="button" class="quiet-btn" id="refreshNowBtn">Check for new episodes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Series Spotlight (auto-grouped from episode titles) -->
+    <section class="series-section" id="series" hidden>
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Series</h2>
+          <p class="section-sub">Stories grouped automatically whenever episodes share a series name on YouTube.</p>
+        </div>
+        <div class="series-grid" id="seriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Episode Catalog -->
+    <section class="episodes-section" id="episodes">
+      <div class="container">
+        <div class="catalog-header">
+          <div>
+            <h2 class="section-title">Episodes</h2>
+            <p class="section-sub" id="episodesSub">Every new upload on YouTube appears here automatically.</p>
+          </div>
+          <div class="catalog-controls">
+            <label class="search-field">
+              <span class="sr-only">Search stories</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="search" id="searchInput" placeholder="Search stories or chapters" autocomplete="off">
+            </label>
+
+            <label class="select-field">
+              <span class="sr-only">Sort episodes</span>
+              <select id="sortSelect" aria-label="Sort episodes">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="episode">Episode order</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-row" id="genreFilters" role="tablist" aria-label="Filter by genre"></div>
+
+        <div class="episodes-grid" id="episodesGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <p>No stories match that filter yet.</p>
+          <button type="button" class="btn-secondary" id="clearFiltersBtn">Clear filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Auto-Sync Overview -->
+    <section class="about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <h2 class="section-title">Jahan raat shuru hoti hai, wahan kahaniyan jaagti hain.</h2>
+          <p class="about-lead">RaatNama is a late-night Hindi audio storytelling station built for headphones, dim rooms, and stories that linger well after midnight.</p>
+          <div class="genre-lanes">
+            <div>
+              <h3>Horror &amp; Paranormal</h3>
+              <p>Darawni aur raaz bhari kahaniyan jo neend uda dein.</p>
+            </div>
+            <div>
+              <h3>Suspense &amp; Crime Thriller</h3>
+              <p>Har mod par naya twist aur cliffhanger endings.</p>
+            </div>
+            <div>
+              <h3>Emotional &amp; Love Stories</h3>
+              <p>Dil ko chhoo lene wale rishte aur jazbaat.</p>
+            </div>
+            <div>
+              <h3>Sci-Fi &amp; Mystery</h3>
+              <p>Bilkul alag aur romanchak duniya ke kisse.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sync-card">
+          <h3>Zero-touch YouTube sync</h3>
+          <p class="sync-card-intro">Upload a new story on YouTube and this website updates itself—no code edits or manual rebuilds needed.</p>
+          <ol class="sync-steps">
+            <li>
+              <span class="step-num mono">1</span>
+              <span><strong>Publish on YouTube</strong> under <code>@RaatNamaFM</code> with timestamps in the description.</span>
+            </li>
+            <li>
+              <span class="step-num mono">2</span>
+              <span><strong>Live feed picks it up</strong> via YouTube's official channel RSS (and optional Data API v3 for unlimited history).</span>
+            </li>
+            <li>
+              <span class="step-num mono">3</span>
+              <span><strong>Site organizes it</strong> into chapters, series, and genres automatically within minutes.</span>
+            </li>
+          </ol>
+          <div class="sync-card-footer">
+            <button type="button" class="btn-secondary" id="openSyncDrawerAlt">Open sync status</button>
+            <a class="btn-ghost" href="https://www.youtube.com/feeds/videos.xml?channel_id=UCpBFX70mq-c8Nb0YUYtJ7lQ" target="_blank" rel="noopener noreferrer">RSS feed</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/avatar.jpg" alt="" class="brand-avatar-sm" width="28" height="28" loading="lazy" onerror="this.onerror=null;this.src='https://yt3.googleusercontent.com/9rv1spoYpcFxACmmS93lzkZ8h1rxncv-9pWy-oyc0f50wfcKwYOHPFMAhgyUW7wzgWDoYa2b=s900-c-k-c0x00ffffff-no-rj';">
+        <span>RaatNama FM · <span lang="hi">रात नामा</span></span>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.youtube.com/@RaatNamaFM" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.youtube.com/feeds/videos.xml?channel_id=UCpBFX70mq-c8Nb0YUYtJ7lQ" target="_blank" rel="noopener noreferrer">RSS feed</a>
+        <button type="button" class="link-btn" id="footerSyncBtn">Sync diagnostics</button>
+      </div>
+      <p class="footer-copy">© <span id="footerYear">2026</span> RaatNama FM. Auto-synced with YouTube.</p>
+    </div>
+  </footer>
+
+  <!-- Floating exit button shown only when Lights Off dimmer is active -->
+  <button type="button" class="lights-exit" id="lightsExitBtn" hidden>Lights on</button>
+
+  <!-- Live Sync Diagnostics Drawer -->
+  <div class="drawer-backdrop" id="syncBackdrop" hidden></div>
+  <aside class="sync-drawer" id="syncDrawer" role="dialog" aria-modal="true" aria-labelledby="syncDrawerTitle" hidden>
+    <div class="drawer-header">
+      <div>
+        <h2 id="syncDrawerTitle">YouTube Auto-Sync</h2>
+        <p class="drawer-sub">Live connection to @RaatNamaFM</p>
+      </div>
+      <button type="button" class="icon-btn" id="closeSyncDrawer" aria-label="Close sync drawer">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="diag-list" id="diagList">
+        <div class="diag-row"><span>Feed source</span><strong id="diagSource">—</strong></div>
+        <div class="diag-row"><span>Channel ID</span><strong class="mono" id="diagChannelId">UCpBFX70mq-c8Nb0YUYtJ7lQ</strong></div>
+        <div class="diag-row"><span>Episodes synced</span><strong class="mono" id="diagCount">—</strong></div>
+        <div class="diag-row"><span>Last checked</span><strong id="diagLastSync">—</strong></div>
+        <div class="diag-row"><span>Next auto-check</span><strong class="mono" id="diagNextCheck">—</strong></div>
+      </div>
+
+      <div class="diag-feed-box">
+        <label for="diagRssInput">Official YouTube RSS URL</label>
+        <div class="copy-row">
+          <textarea id="diagRssInput" rows="2" readonly>https://www.youtube.com/feeds/videos.xml?channel_id=UCpBFX70mq-c8Nb0YUYtJ7lQ</textarea>
+          <button type="button" class="btn-secondary" id="copyRssBtn">Copy</button>
+        </div>
+      </div>
+
+      <div class="diag-note" id="diagNote">
+        <p><strong>Zero-key mode active:</strong> The site reads YouTube's public Atom/RSS feed every 5 minutes via <code>/api/videos</code> (plus a 30-minute GitHub Action fallback for static hosts). Upload a new video on YouTube and it syncs here automatically.</p>
+        <p>To keep more than the latest 15 videos in live refresh and display exact durations &amp; subscriber counts, add a <code>YOUTUBE_API_KEY</code> environment variable in Vercel or GitHub Secrets—no code changes required.</p>
+      </div>
+
+      <div class="diag-warnings" id="diagWarnings" hidden></div>
+
+      <div class="drawer-actions">
+        <button type="button" class="btn-primary" id="drawerRefreshBtn">Sync now from YouTube</button>
+        <a class="btn-secondary" href="/api/videos" target="_blank" rel="noopener noreferrer">View JSON feed</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

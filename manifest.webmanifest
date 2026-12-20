@@ -1,0 +1,13 @@
+{
+  "name": "RaatNama FM — Late-Night Hindi Audio Stories",
+  "short_name": "RaatNama FM",
+  "description": "Jahan raat shuru hoti hai, wahan kahaniyan jaagti hain. Auto-syncing stories from @RaatNamaFM.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c101b",
+  "theme_color": "#0c101b",
+  "icons": [
+    { "src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/assets/avatar.jpg", "sizes": "900x900", "type": "image/jpeg" }
+  ]
+}

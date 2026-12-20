@@ -1,0 +1,16 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+__pycache__/
+*.py[cod]
+
+# Local env / secrets
+.env
+.env.*
+!.env.example
+
+# Vercel local cache
+.vercel/
+node_modules/
