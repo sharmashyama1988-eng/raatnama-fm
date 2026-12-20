@@ -72,6 +72,26 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="icon-btn" id="installAppBtn" hidden title="Install RaatNama FM app">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+          <span class="btn-label-desktop">Install</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="moodToggle" title="Switch night theme mood (Midnight / Blood Moon / Metro Fog)">
+          <span class="mood-swatch" id="moodSwatch" aria-hidden="true"></span>
+          <span class="btn-label-desktop" id="moodLabel">Midnight</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="openMyNightsBtn" aria-haspopup="dialog" aria-controls="myNightsDrawer" title="Your saved stories, resume queue &amp; listening stats">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span class="btn-label-desktop">My nights</span>
+          <span class="badge-count mono" id="savedCountBadge" hidden>0</span>
+        </button>
+
         <button type="button" class="icon-btn" id="lightsToggle" aria-pressed="false" title="Dim interface for night listening">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
@@ -90,7 +110,7 @@
     <!-- Asymmetric Featured Broadcast Stage -->
     <section class="stage-section" id="stage" aria-label="Now playing">
       <div class="container">
-        <div class="stage-grid">
+        <div class="stage-grid" id="stageGrid">
           <!-- Left: 16:9 Cinema Video Player -->
           <div class="player-column">
             <div class="player-frame" id="playerFrame">
@@ -112,6 +132,14 @@
                   <p>This video could not be embedded here.</p>
                   <a id="fallbackWatchLink" class="btn-secondary" href="https://www.youtube.com/@RaatNamaFM" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
                 </div>
+                <div id="upNextOverlay" class="up-next-overlay" hidden>
+                  <p class="up-next-label">Up next in <strong class="mono" id="upNextSec">5</strong>s</p>
+                  <h3 class="up-next-title" id="upNextTitle"></h3>
+                  <div class="up-next-actions">
+                    <button type="button" class="btn-primary" id="upNextPlayBtn">Play now</button>
+                    <button type="button" class="btn-secondary" id="upNextCancelBtn">Cancel</button>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -124,22 +152,73 @@
                 <span class="transport-status" id="playbackStatus">Ready to play</span>
               </div>
               <div class="transport-controls">
-                <button type="button" class="quiet-btn" id="prevEpBtn" disabled title="Previous episode">Previous</button>
-                <button type="button" class="quiet-btn" id="nextEpBtn" disabled title="Next episode">Next</button>
+                <button type="button" class="quiet-btn" id="prevEpBtn" disabled title="Previous episode (P)">Prev</button>
+                <button type="button" class="quiet-btn" id="nextEpBtn" disabled title="Next episode (N)">Next</button>
+                <label class="speed-control" for="speedSelect">
+                  <span class="sr-only">Playback speed</span>
+                  <select id="speedSelect" aria-label="Playback speed" title="Playback speed">
+                    <option value="0.75">0.75×</option>
+                    <option value="1" selected>1×</option>
+                    <option value="1.25">1.25×</option>
+                    <option value="1.5">1.5×</option>
+                    <option value="2">2×</option>
+                  </select>
+                </label>
                 <label class="sleep-control" for="sleepSelect">
-                  <span>Sleep timer</span>
+                  <span>Sleep</span>
                   <select id="sleepSelect" aria-label="Sleep timer">
                     <option value="0">Off</option>
-                    <option value="10">10 min</option>
-                    <option value="20">20 min</option>
-                    <option value="30">30 min</option>
-                    <option value="60">60 min</option>
+                    <option value="10">10m</option>
+                    <option value="20">20m</option>
+                    <option value="30">30m</option>
+                    <option value="60">60m</option>
                   </select>
                 </label>
                 <span class="sleep-countdown mono" id="sleepCountdown" hidden></span>
+                <button type="button" class="toggle-chip" id="loopToggle" aria-pressed="false" title="Repeat this episode">
+                  Loop
+                </button>
                 <button type="button" class="toggle-chip" id="autoPlayToggle" aria-pressed="true" title="Automatically play the next episode when this one finishes">
                   Auto-next
                 </button>
+                <button type="button" class="toggle-chip" id="ambienceToggle" aria-expanded="false" aria-controls="ambienceMixer" title="Layer soft midnight rain, train hum, or crackle behind the story">
+                  Ambience
+                </button>
+                <button type="button" class="toggle-chip desktop-only" id="theaterToggle" aria-pressed="false" title="Widen player stage">
+                  Theater
+                </button>
+                <button type="button" class="quiet-btn" id="surpriseBtn" title="Pick a random story to play">Surprise me</button>
+              </div>
+            </div>
+
+            <!-- Collapsible Procedural Ambient Soundscape Mixer (Web Audio API) -->
+            <div class="ambience-mixer" id="ambienceMixer" hidden>
+              <div class="mixer-head">
+                <div>
+                  <span class="mixer-title">Night atmosphere</span>
+                  <span class="mixer-sub">Soft background ambience synthesized locally—zero extra downloads.</span>
+                </div>
+                <button type="button" class="quiet-btn" id="ambienceStopBtn">Mute all</button>
+              </div>
+              <div class="mixer-tracks">
+                <label class="mixer-track">
+                  <span class="mixer-track-top"><span>Midnight rain</span><span class="mono mixer-val" data-val="rain">0%</span></span>
+                  <input type="range" min="0" max="100" value="0" data-sound="rain" aria-label="Midnight rain volume">
+                </label>
+                <label class="mixer-track">
+                  <span class="mixer-track-top"><span>Distant train</span><span class="mono mixer-val" data-val="train">0%</span></span>
+                  <input type="range" min="0" max="100" value="0" data-sound="train" aria-label="Distant train volume">
+                </label>
+                <label class="mixer-track">
+                  <span class="mixer-track-top"><span>Warm vinyl crackle</span><span class="mono mixer-val" data-val="crackle">0%</span></span>
+                  <input type="range" min="0" max="100" value="0" data-sound="crackle" aria-label="Warm vinyl crackle volume">
+                </label>
+              </div>
+              <div class="mixer-presets">
+                <span>Presets:</span>
+                <button type="button" class="preset-chip" data-preset="metro">Aakhiri Metro</button>
+                <button type="button" class="preset-chip" data-preset="rainy">Monsoon Night</button>
+                <button type="button" class="preset-chip" data-preset="cozy">Late-Night Vinyl</button>
               </div>
             </div>
           </div>
@@ -162,6 +241,15 @@
                 </svg>
                 <span id="primaryPlayLabel">Play story</span>
               </button>
+              <button type="button" class="btn-secondary" id="resumeEpBtn" hidden>Resume</button>
+              <button type="button" class="btn-secondary" id="saveEpBtn" aria-pressed="false" title="Save story to your night queue (S)">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span id="saveEpLabel">Save</span>
+              </button>
+              <button type="button" class="btn-secondary" id="markMomentBtn" title="Bookmark the current timestamp (B)">Mark moment</button>
+              <button type="button" class="btn-secondary" id="quoteCardBtn" title="Download a 1080×1080 share card for Instagram or WhatsApp">Quote card</button>
               <button type="button" class="btn-secondary" id="shareEpBtn">Share</button>
               <a class="btn-ghost" id="watchYoutubeLink" href="https://www.youtube.com/@RaatNamaFM" target="_blank" rel="noopener noreferrer">YouTube</a>
             </div>
@@ -172,6 +260,19 @@
                 <span class="chapter-count mono" id="chapterCount"></span>
               </div>
               <ol class="chapter-list" id="chapterList"></ol>
+            </div>
+
+            <details class="story-notes" id="storyNotes">
+              <summary>Full story notes</summary>
+              <div class="story-notes-body" id="storyNotesBody"></div>
+            </details>
+
+            <div class="moments-panel" id="momentsPanel" hidden>
+              <div class="chapter-head">
+                <span class="chapter-heading">Your saved moments</span>
+                <button type="button" class="link-btn" id="clearMomentsBtn">Clear</button>
+              </div>
+              <ul class="moments-list" id="momentsList"></ul>
             </div>
 
             <div class="deck-tags" id="activeGenres"></div>
@@ -272,27 +373,24 @@
           </div>
         </div>
 
-        <div class="sync-card">
-          <h3>Best experienced after dark</h3>
-          <p class="sync-card-intro">Headphones lagao, lights dim karo, aur raat ki kahaniyon mein kho jao.</p>
-          <ol class="sync-steps">
-            <li>
-              <span class="step-num mono">1</span>
-              <span><strong>Put on headphones</strong> and tap <strong>Lights off</strong> above the player for a distraction-free night room.</span>
-            </li>
-            <li>
-              <span class="step-num mono">2</span>
-              <span><strong>Jump to any scene</strong> using chapter cues, or set the sleep timer before you drift off.</span>
-            </li>
-            <li>
-              <span class="step-num mono">3</span>
-              <span><strong>Vote for the next story</strong> on YouTube—tell us whether you want Horror, Suspense, Love, or Sci-Fi next.</span>
-            </li>
-          </ol>
-          <div class="sync-card-footer">
-            <a class="btn-primary" href="https://www.youtube.com/@RaatNamaFM?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a>
-            <a class="btn-ghost" href="#stage">Listen now</a>
+        <div class="sync-card request-card">
+          <h3>Request the next story</h3>
+          <p class="sync-card-intro">Agli kahani kis genre ki chahiye? Pick a mood, pitch an idea, and post it on @RaatNamaFM.</p>
+          <div class="req-genres" id="reqGenres" role="radiogroup" aria-label="Choose next story genre">
+            <button type="button" class="preset-chip active" data-req-genre="Horror" aria-checked="true" role="radio">Horror</button>
+            <button type="button" class="preset-chip" data-req-genre="Suspense" aria-checked="false" role="radio">Suspense</button>
+            <button type="button" class="preset-chip" data-req-genre="Love &amp; Drama" aria-checked="false" role="radio">Love &amp; Drama</button>
+            <button type="button" class="preset-chip" data-req-genre="Sci-Fi" aria-checked="false" role="radio">Sci-Fi</button>
           </div>
+          <label class="req-field">
+            <span class="sr-only">Story idea (optional)</span>
+            <textarea id="reqIdeaInput" rows="2" maxlength="240" placeholder="Optional: e.g. Haunted hostel room 404, late-night highway mystery..."></textarea>
+          </label>
+          <div class="sync-card-footer">
+            <button type="button" class="btn-primary" id="reqSubmitBtn">Copy &amp; open YouTube</button>
+            <a class="btn-ghost" href="https://www.youtube.com/@RaatNamaFM?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe</a>
+          </div>
+          <p class="req-hint">Headphones on · tap <strong>Lights off</strong> above the player for night mode.</p>
         </div>
       </div>
     </section>
@@ -306,7 +404,7 @@
       </div>
       <div class="footer-links">
         <a href="https://www.youtube.com/@RaatNamaFM" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a href="https://www.youtube.com/feeds/videos.xml?channel_id=UCpBFX70mq-c8Nb0YUYtJ7lQ" target="_blank" rel="noopener noreferrer">RSS feed</a>
+        <button type="button" class="link-btn" id="openShortcutsBtn">Shortcuts</button>
         <button type="button" class="link-btn" id="footerSyncBtn">Sync diagnostics</button>
       </div>
       <p class="footer-copy">© <span id="footerYear">2026</span> RaatNama FM. Auto-synced with YouTube.</p>
@@ -358,6 +456,88 @@
       <div class="drawer-actions">
         <button type="button" class="btn-primary" id="drawerRefreshBtn">Sync now from YouTube</button>
         <a class="btn-secondary" href="/api/videos" target="_blank" rel="noopener noreferrer">View JSON feed</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Floating Mini Now-Playing Pill (visible while scrolling during playback) -->
+  <div class="mini-player" id="miniPlayer" hidden>
+    <span class="eq-bars active" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+    <span class="mini-title" id="miniTitle">Playing story</span>
+    <button type="button" class="quiet-btn" id="miniPlayBtn">Pause</button>
+    <button type="button" class="quiet-btn" id="miniJumpBtn">Stage</button>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div class="modal-backdrop" id="shortcutsBackdrop" hidden></div>
+  <div class="shortcuts-modal" id="shortcutsModal" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle" hidden>
+    <div class="drawer-header">
+      <div>
+        <h2 id="shortcutsTitle">Keyboard shortcuts</h2>
+        <p class="drawer-sub">Quick controls while listening</p>
+      </div>
+      <button type="button" class="icon-btn" id="closeShortcutsBtn" aria-label="Close shortcuts">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="shortcuts-grid">
+      <div><kbd>Space</kbd> / <kbd>K</kbd><span>Play or pause</span></div>
+      <div><kbd>J</kbd> / <kbd>←</kbd><span>Back 10 seconds</span></div>
+      <div><kbd>L</kbd> / <kbd>→</kbd><span>Forward 10 seconds</span></div>
+      <div><kbd>M</kbd><span>Mute / unmute</span></div>
+      <div><kbd>P</kbd> / <kbd>N</kbd><span>Previous / next episode</span></div>
+      <div><kbd>D</kbd><span>Lights off dimmer</span></div>
+      <div><kbd>S</kbd><span>Save / unsave story</span></div>
+      <div><kbd>B</kbd><span>Mark current moment</span></div>
+      <div><kbd>?</kbd><span>Toggle this guide</span></div>
+    </div>
+  </div>
+
+  <!-- My Nights Personal Drawer (Stats, Saved Queue & Continue Listening) -->
+  <div class="drawer-backdrop" id="myNightsBackdrop" hidden></div>
+  <aside class="sync-drawer" id="myNightsDrawer" role="dialog" aria-modal="true" aria-labelledby="myNightsTitle" hidden>
+    <div class="drawer-header">
+      <div>
+        <h2 id="myNightsTitle">My nights</h2>
+        <p class="drawer-sub">Saved privately on this device</p>
+      </div>
+      <button type="button" class="icon-btn" id="closeMyNightsBtn" aria-label="Close My nights">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <div class="stats-trio">
+        <div class="stat-tile">
+          <strong class="mono" id="statFinished">0</strong>
+          <span>Finished</span>
+        </div>
+        <div class="stat-tile">
+          <strong class="mono" id="statMinutes">0m</strong>
+          <span>Listened</span>
+        </div>
+        <div class="stat-tile">
+          <strong class="mono" id="statStreak">0d</strong>
+          <span>Streak</span>
+        </div>
+      </div>
+
+      <section class="drawer-section">
+        <h3 class="drawer-sec-title">Continue listening</h3>
+        <div class="drawer-queue" id="resumeQueue"></div>
+      </section>
+
+      <section class="drawer-section">
+        <h3 class="drawer-sec-title">Saved queue</h3>
+        <div class="drawer-queue" id="savedQueue"></div>
+      </section>
+
+      <div class="drawer-actions">
+        <button type="button" class="btn-primary" id="playSavedBtn">Play saved queue</button>
+        <button type="button" class="btn-secondary" id="resetHistoryBtn">Reset listening data</button>
       </div>
     </div>
   </aside>
