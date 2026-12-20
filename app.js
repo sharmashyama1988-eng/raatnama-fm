@@ -906,7 +906,7 @@
     els.lightsExitBtn.addEventListener('click', () => setLightsOut(false));
 
     els.openSyncDrawer.addEventListener('click', openDrawer);
-    els.openSyncDrawerAlt.addEventListener('click', openDrawer);
+    if (els.openSyncDrawerAlt) els.openSyncDrawerAlt.addEventListener('click', openDrawer);
     els.footerSyncBtn.addEventListener('click', openDrawer);
     els.closeSyncDrawer.addEventListener('click', closeDrawer);
     els.syncBackdrop.addEventListener('click', closeDrawer);
