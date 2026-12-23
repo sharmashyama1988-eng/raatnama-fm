@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "youtube-rss",
-  "syncedAt": "2026-12-23T09:46:11+00:00",
+  "syncedAt": "2026-12-23T17:09:03+00:00",
   "syncIntervalSeconds": 300,
   "channel": {
     "id": "UCpBFX70mq-c8Nb0YUYtJ7lQ",
@@ -189,7 +189,7 @@
       "title": "12:47 AM Ki Aakhiri Metro... Ek Aisa Station Jo Map Mein Hai Hi Nahi | Aakhiri Station Ep 1 |",
       "displayTitle": "12:47 AM Ki Aakhiri Metro... Ek Aisa Station Jo Map Mein Hai Hi Nahi",
       "published": "2026-12-20T15:30:34+00:00",
-      "updated": "2026-12-23T07:16:57+00:00",
+      "updated": "2026-12-23T10:43:49+00:00",
       "url": "https://www.youtube.com/shorts/FmeEAHx100M",
       "embedUrl": "https://www.youtube-nocookie.com/embed/FmeEAHx100M",
       "isShort": true,
@@ -326,7 +326,7 @@
       ],
       "durationSeconds": null,
       "duration": null,
-      "views": 44,
+      "views": 46,
       "likes": 0
     }
   ]
