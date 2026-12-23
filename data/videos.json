@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "youtube-rss",
-  "syncedAt": "2026-12-23T17:09:03+00:00",
+  "syncedAt": "2026-12-23T22:06:08+00:00",
   "syncIntervalSeconds": 300,
   "channel": {
     "id": "UCpBFX70mq-c8Nb0YUYtJ7lQ",
@@ -326,7 +326,7 @@
       ],
       "durationSeconds": null,
       "duration": null,
-      "views": 46,
+      "views": 48,
       "likes": 0
     }
   ]
