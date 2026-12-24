@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "youtube-rss",
-  "syncedAt": "2026-12-24T17:24:38+00:00",
+  "syncedAt": "2026-12-24T22:09:05+00:00",
   "syncIntervalSeconds": 300,
   "channel": {
     "id": "UCpBFX70mq-c8Nb0YUYtJ7lQ",
@@ -41,7 +41,7 @@
       "title": "Aakhiri Elevator — Floor Minus 1 | Hindi Horror Story | Raat Nama",
       "displayTitle": "Aakhiri Elevator — Floor Minus 1  Raat Nama",
       "published": "2026-12-24T11:11:53+00:00",
-      "updated": "2026-12-24T11:43:07+00:00",
+      "updated": "2026-12-24T18:01:31+00:00",
       "url": "https://www.youtube.com/shorts/RFnnwxQhI_U",
       "embedUrl": "https://www.youtube-nocookie.com/embed/RFnnwxQhI_U",
       "isShort": true,
@@ -97,7 +97,7 @@
       ],
       "durationSeconds": null,
       "duration": null,
-      "views": 21,
+      "views": 35,
       "likes": 7
     },
     {
