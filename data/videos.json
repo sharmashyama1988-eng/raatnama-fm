@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "youtube-rss",
-  "syncedAt": "2026-12-24T10:00:37+00:00",
+  "syncedAt": "2026-12-24T17:24:38+00:00",
   "syncIntervalSeconds": 300,
   "channel": {
     "id": "UCpBFX70mq-c8Nb0YUYtJ7lQ",
@@ -18,23 +18,88 @@
     "avatarRemote": "https://yt3.googleusercontent.com/9rv1spoYpcFxACmmS93lzkZ8h1rxncv-9pWy-oyc0f50wfcKwYOHPFMAhgyUW7wzgWDoYa2b=s900-c-k-c0x00ffffff-no-rj",
     "subscriberCount": null,
     "totalViews": null,
-    "videoCount": 4
+    "videoCount": 5
   },
   "stats": {
-    "totalEpisodes": 4,
-    "seriesCount": 1,
+    "totalEpisodes": 5,
+    "seriesCount": 2,
     "genres": {
-      "Shorts": 2,
-      "Horror": 4,
-      "Suspense": 2,
+      "Shorts": 3,
+      "Horror": 5,
+      "Suspense": 3,
       "Love & Drama": 2
     },
     "series": {
+      "Hindi Horror Story": 1,
       "Aakhiri Station": 4
     }
   },
   "warnings": [],
   "videos": [
+    {
+      "id": "RFnnwxQhI_U",
+      "title": "Aakhiri Elevator — Floor Minus 1 | Hindi Horror Story | Raat Nama",
+      "displayTitle": "Aakhiri Elevator — Floor Minus 1  Raat Nama",
+      "published": "2026-12-24T11:11:53+00:00",
+      "updated": "2026-12-24T11:43:07+00:00",
+      "url": "https://www.youtube.com/shorts/RFnnwxQhI_U",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/RFnnwxQhI_U",
+      "isShort": true,
+      "thumbnail": "https://i.ytimg.com/vi/RFnnwxQhI_U/maxresdefault.jpg",
+      "thumbnailFallback": "https://i3.ytimg.com/vi/RFnnwxQhI_U/hqdefault.jpg",
+      "description": "Raat ke 12:30 baje… tum apne flat ki lift mein ghuste ho aur 8th floor dabate ho. Par lift upar nahi, neeche bhaagne lagti hai. Problem? Tumhari building mein koi basement hai hi nahi. Screen par laal rang mein chamakta hai: -1.\n\nHeadphones lagao aur suno \"Aakhiri Elevator — Floor Minus 1\" — Raat Nama ki ek fast-paced horror thriller kahani.\n\nTimestamps:\n0:00 – Hook: Raat ke 12:30\n0:20 – The Drop (Floor -1)\n0:50 – The Chase\n1:22 – The Escape & Twist\n1:45 – Raat Nama Outro\n\nAgar kahani pasand aayi toh LIKE maaro, RAAT NAMA ko SUBSCRIBE karo, aur comment mein batao agla genre kaunsa chahiye!\n\nMilte hain agli raat…\n\n#RaatNama #HindiHorrorStory #HorrorStory #SuspenseThriller #AakhiriElevator #IndianHorror #ScaryStoriesHindi #HorrorNarration",
+      "summary": "Raat ke 12:30 baje… tum apne flat ki lift mein ghuste ho aur 8th floor dabate ho. Par lift upar nahi, neeche bhaagne lagti hai. Problem? Tumhari building mein koi basement hai hi nahi. Screen par laal rang mein...",
+      "series": "Hindi Horror Story",
+      "episode": null,
+      "episodeLabel": null,
+      "isFinale": false,
+      "genres": [
+        "Shorts",
+        "Horror",
+        "Suspense"
+      ],
+      "hashtags": [
+        "RaatNama",
+        "HindiHorrorStory",
+        "HorrorStory",
+        "SuspenseThriller",
+        "AakhiriElevator",
+        "IndianHorror",
+        "ScaryStoriesHindi",
+        "HorrorNarration"
+      ],
+      "chapters": [
+        {
+          "time": "0:00",
+          "seconds": 0,
+          "title": "Hook: Raat ke 12:30"
+        },
+        {
+          "time": "0:20",
+          "seconds": 20,
+          "title": "The Drop (Floor -1)"
+        },
+        {
+          "time": "0:50",
+          "seconds": 50,
+          "title": "The Chase"
+        },
+        {
+          "time": "1:22",
+          "seconds": 82,
+          "title": "The Escape & Twist"
+        },
+        {
+          "time": "1:45",
+          "seconds": 105,
+          "title": "Raat Nama Outro"
+        }
+      ],
+      "durationSeconds": null,
+      "duration": null,
+      "views": 21,
+      "likes": 7
+    },
     {
       "id": "9qclYPy5D90",
       "title": "12:47 AM Ki Train Ka Asli Sach... Rohan Ghar Kyun Nahi Pahuncha? | Aakhiri Station Ep 2 (Finale) |",
@@ -107,8 +172,8 @@
       ],
       "durationSeconds": null,
       "duration": null,
-      "views": 0,
-      "likes": 0
+      "views": 5,
+      "likes": 2
     },
     {
       "id": "FYl_yswtdnY",
@@ -255,7 +320,7 @@
       "durationSeconds": null,
       "duration": null,
       "views": 4,
-      "likes": 2
+      "likes": 3
     },
     {
       "id": "aUNbTFWDDEQ",
